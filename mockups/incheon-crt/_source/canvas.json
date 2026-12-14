@@ -1,0 +1,208 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T14:45:23Z"
+ },
+ "title": "인천공항 CRT·RMS BI·대시보드 샘플 20종",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "01 통합 운영 현황",
+   "expand": "fill"
+  },
+  "S02-TP-Tracking.dc.html": {
+   "x": 2000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "02 화물 추적",
+   "expand": "fill"
+  },
+  "S03-Event-Alerting.dc.html": {
+   "x": 4000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "03 알림",
+   "expand": "fill"
+  },
+  "S04-Statistics.dc.html": {
+   "x": 6000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "04 통계 리포트",
+   "expand": "fill"
+  },
+  "S05-Bottleneck.dc.html": {
+   "x": 8000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "05 병목 분석",
+   "expand": "fill"
+  },
+  "S06-KPI-Baseline.dc.html": {
+   "x": 0,
+   "y": 1200,
+   "w": 1920,
+   "h": 1080,
+   "title": "06 운영 KPI",
+   "expand": "fill"
+  },
+  "S07-3D-Scan.dc.html": {
+   "x": 2000,
+   "y": 1200,
+   "w": 1920,
+   "h": 1080,
+   "title": "07 3D 스캔",
+   "expand": "fill"
+  },
+  "S08-Demand-Forecast.dc.html": {
+   "x": 4000,
+   "y": 1200,
+   "w": 1920,
+   "h": 1080,
+   "title": "08 물동량 예측",
+   "expand": "fill"
+  },
+  "S09-Congestion.dc.html": {
+   "x": 6000,
+   "y": 1200,
+   "w": 1920,
+   "h": 1080,
+   "title": "09 혼잡도",
+   "expand": "fill"
+  },
+  "S10-Model-Accuracy.dc.html": {
+   "x": 8000,
+   "y": 1200,
+   "w": 1920,
+   "h": 1080,
+   "title": "10 모델 운영",
+   "expand": "fill"
+  },
+  "S11-Equipment-Status.dc.html": {
+   "x": 0,
+   "y": 2400,
+   "w": 1920,
+   "h": 1080,
+   "title": "11 설비 가동",
+   "expand": "fill"
+  },
+  "S12-Failure-RUL.dc.html": {
+   "x": 2000,
+   "y": 2400,
+   "w": 1920,
+   "h": 1080,
+   "title": "12 잔여수명",
+   "expand": "fill"
+  },
+  "S13-MTBF.dc.html": {
+   "x": 4000,
+   "y": 2400,
+   "w": 1920,
+   "h": 1080,
+   "title": "13 정지 이력",
+   "expand": "fill"
+  },
+  "S14-Safety.dc.html": {
+   "x": 6000,
+   "y": 2400,
+   "w": 1920,
+   "h": 1080,
+   "title": "14 안전 현황",
+   "expand": "fill"
+  },
+  "S15-Incident.dc.html": {
+   "x": 8000,
+   "y": 2400,
+   "w": 1920,
+   "h": 1080,
+   "title": "15 사고 통계",
+   "expand": "fill"
+  },
+  "S16-Settlement.dc.html": {
+   "x": 0,
+   "y": 3600,
+   "w": 1920,
+   "h": 1080,
+   "title": "16 정산",
+   "expand": "fill"
+  },
+  "S17-ULD-Stock.dc.html": {
+   "x": 2000,
+   "y": 3600,
+   "w": 1920,
+   "h": 1080,
+   "title": "17 ULD 재고",
+   "expand": "fill"
+  },
+  "S18-ULD-Aging.dc.html": {
+   "x": 4000,
+   "y": 3600,
+   "w": 1920,
+   "h": 1080,
+   "title": "18 ULD 보관 일수",
+   "expand": "fill"
+  },
+  "S19-Productivity.dc.html": {
+   "x": 6000,
+   "y": 3600,
+   "w": 1920,
+   "h": 1080,
+   "title": "19 생산성",
+   "expand": "fill"
+  },
+  "S20-Resource-Plan.dc.html": {
+   "x": 8000,
+   "y": 3600,
+   "w": 1920,
+   "h": 1080,
+   "title": "20 필요 자원",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "S02-TP-Tracking.dc.html",
+  "S03-Event-Alerting.dc.html",
+  "S04-Statistics.dc.html",
+  "S05-Bottleneck.dc.html",
+  "S06-KPI-Baseline.dc.html",
+  "S07-3D-Scan.dc.html",
+  "S08-Demand-Forecast.dc.html",
+  "S09-Congestion.dc.html",
+  "S10-Model-Accuracy.dc.html",
+  "S11-Equipment-Status.dc.html",
+  "S12-Failure-RUL.dc.html",
+  "S13-MTBF.dc.html",
+  "S14-Safety.dc.html",
+  "S15-Incident.dc.html",
+  "S16-Settlement.dc.html",
+  "S17-ULD-Stock.dc.html",
+  "S18-ULD-Aging.dc.html",
+  "S19-Productivity.dc.html",
+  "S20-Resource-Plan.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "인천공항 스마트 화물터미널 CRT · RMS 대시보드 샘플 20종",
+   "kind": "title1",
+   "maxW": 9920,
+   "w": 240
+  }
+ },
+ "designSystems": [],
+ "attachments": {}
+}
