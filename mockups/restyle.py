@@ -29,7 +29,18 @@ CSS = """<style>
 body{margin:0;-webkit-font-smoothing:antialiased}
 a{color:#94A3B8}a:hover{color:#FFFFFF}
 main a{color:#2563EB}
-aside nav a{margin:1px 10px;border-radius:6px;padding-left:12px !important}
+.nav{display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.nav-g{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:#CBD5E1;text-decoration:none}
+.nav-g:hover{background:rgba(255,255,255,0.05);color:#FFFFFF}
+.nav-g svg{width:14px;height:14px;flex:none;opacity:.55;transition:transform .15s}
+.nav-g.open{color:#FFFFFF;font-weight:650}
+.nav-g.open svg{transform:rotate(90deg);opacity:.9}
+.nav-g.on{background:rgba(96,165,250,0.16);color:#FFFFFF;font-weight:650}
+.nav-sub{display:flex;flex-direction:column;margin:2px 0 8px 23px;padding-left:12px;border-left:1px solid rgba(148,163,184,0.28)}
+.nav-s{position:relative;padding:7px 10px;border-radius:6px;font-size:14px;color:#94A3B8;text-decoration:none}
+.nav-s:hover{color:#FFFFFF;background:rgba(255,255,255,0.05)}
+.nav-s.on{color:#FFFFFF;font-weight:600;background:rgba(96,165,250,0.16)}
+.nav-s.on::before{content:'';position:absolute;left:-13px;top:6px;bottom:6px;width:2px;border-radius:2px;background:#60A5FA}
 h1{font-weight:700 !important;letter-spacing:-0.025em}
 h2{font-weight:650 !important;letter-spacing:-0.015em}
 button{border-radius:6px !important;cursor:pointer}
@@ -39,7 +50,38 @@ button{border-radius:6px !important;cursor:pointer}
 svg text{font-family:inherit}
 </style>"""
 
-def fix(t):
+MENU = [
+    ('통합 현황', 'Main.html', []),
+    ('추적 · 통계', None, [('S02-TP-Tracking.html','화물 추적'),('S03-Event-Alerting.html','알림'),('S04-Statistics.html','통계 리포트'),('S05-Bottleneck.html','병목 분석'),('S06-KPI-Baseline.html','운영 KPI'),('S07-3D-Scan.html','3D 스캔')]),
+    ('수요예측', None, [('S08-Demand-Forecast.html','물동량 예측'),('S09-Congestion.html','혼잡도'),('S10-Model-Accuracy.html','모델 운영')]),
+    ('예지보전', None, [('S11-Equipment-Status.html','설비 가동'),('S12-Failure-RUL.html','잔여수명'),('S13-MTBF.html','정지 이력')]),
+    ('안전', None, [('S14-Safety.html','안전 현황'),('S15-Incident.html','사고 통계')]),
+    ('정산', 'S16-Settlement.html', []),
+    ('ULD', None, [('S17-ULD-Stock.html','재고'),('S18-ULD-Aging.html','보관 일수')]),
+    ('생산성', None, [('S19-Productivity.html','생산성'),('S20-Resource-Plan.html','필요 자원')]),
+]
+CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def build_nav(cur):
+    h = ['<nav class="nav" aria-label="주 메뉴">']
+    for label, href, kids in MENU:
+        if not kids:
+            on = ' on' if href == cur else ''
+            h.append(f'<a class="nav-g{on}" href="{href}"' + (' aria-current="page"' if on else '') + f'>{label}</a>')
+            continue
+        open_ = any(k == cur for k, _ in kids)
+        h.append(f'<a class="nav-g{" open" if open_ else ""}" href="{kids[0][0]}"' + (' aria-expanded="true"' if open_ else ' aria-expanded="false"') + f'><span>{label}</span>{CHEV}</a>')
+        if open_:
+            h.append('<div class="nav-sub">')
+            for k, kl in kids:
+                on = ' on' if k == cur else ''
+                h.append(f'<a class="nav-s{on}" href="{k}"' + (' aria-current="page"' if on else '') + f'>{kl}</a>')
+            h.append('</div>')
+    h.append('</nav>')
+    return ''.join(h)
+
+def fix(t, name=''):
+    t = re.sub(r'<nav aria-label="주 메뉴".*?</nav>', lambda m: build_nav(name), t, count=1, flags=re.S)
     t = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>\s*', '', t)
     t = re.sub(r'<style>.*?</style>', CSS, t, count=1, flags=re.S)
     t = t.replace("font-family: 'Barlow Condensed', 'IBM Plex Sans KR', sans-serif", 'font-family: ' + NUM)
@@ -52,6 +94,6 @@ def fix(t):
     t = re.sub(r'(background: #FFFFFF; border: [12](?:\.5)?px solid #[0-9A-F]{6}; border-radius: )6px', r'\g<1>10px', t)
     return t
 
-for f in src.glob('*.html'):
-    (out / f.name).write_text(fix(f.read_text(encoding='utf-8')), encoding='utf-8')
+for f in [f for f in src.glob('*.html') if f.name != 'index.html']:
+    (out / f.name).write_text(fix(f.read_text(encoding='utf-8'), f.name), encoding='utf-8')
 print('ok')

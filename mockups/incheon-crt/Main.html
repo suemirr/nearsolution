@@ -9,7 +9,18 @@
 body{margin:0;-webkit-font-smoothing:antialiased}
 a{color:#94A3B8}a:hover{color:#FFFFFF}
 main a{color:#2563EB}
-aside nav a{margin:1px 10px;border-radius:6px;padding-left:12px !important}
+.nav{display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.nav-g{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:#CBD5E1;text-decoration:none}
+.nav-g:hover{background:rgba(255,255,255,0.05);color:#FFFFFF}
+.nav-g svg{width:14px;height:14px;flex:none;opacity:.55;transition:transform .15s}
+.nav-g.open{color:#FFFFFF;font-weight:650}
+.nav-g.open svg{transform:rotate(90deg);opacity:.9}
+.nav-g.on{background:rgba(96,165,250,0.16);color:#FFFFFF;font-weight:650}
+.nav-sub{display:flex;flex-direction:column;margin:2px 0 8px 23px;padding-left:12px;border-left:1px solid rgba(148,163,184,0.28)}
+.nav-s{position:relative;padding:7px 10px;border-radius:6px;font-size:14px;color:#94A3B8;text-decoration:none}
+.nav-s:hover{color:#FFFFFF;background:rgba(255,255,255,0.05)}
+.nav-s.on{color:#FFFFFF;font-weight:600;background:rgba(96,165,250,0.16)}
+.nav-s.on::before{content:'';position:absolute;left:-13px;top:6px;bottom:6px;width:2px;border-radius:2px;background:#60A5FA}
 h1{font-weight:700 !important;letter-spacing:-0.025em}
 h2{font-weight:650 !important;letter-spacing:-0.015em}
 button{border-radius:6px !important;cursor:pointer}
@@ -23,7 +34,7 @@ svg text{font-family:inherit}
 <div id="root" style="font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif; background: #FFFFFF; color: #0F172A; display: flex; flex-wrap: wrap; min-height: 1080px;">
 <aside style="flex: 1 1 200px; max-width: 100%; box-sizing: border-box; background: #0F172A; padding: 24px 0 20px; display: flex; flex-direction: column; gap: 22px">
 <div style="padding: 0 20px"><div style="font-size: 16px; font-weight: 600; color: #FFFFFF; line-height: 1.35">스마트 화물터미널</div><div style="font-size: 13px; color: #94A3B8; margin-top: 2px">물류통계와 자원 관리</div></div>
-<nav aria-label="주 메뉴" style="display: flex; flex-direction: column"><a href="Main.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 600; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,0.08); box-shadow: inset 3px 0 0 #60A5FA">통합 현황</a><a href="S02-TP-Tracking.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">추적 · 통계</a><a href="S08-Demand-Forecast.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">수요예측</a><a href="S11-Equipment-Status.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">예지보전</a><a href="S14-Safety.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">안전</a><a href="S16-Settlement.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">정산</a><a href="S17-ULD-Stock.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">ULD</a><a href="S19-Productivity.html" style="display: block; padding: 11px 20px; font-size: 15px; font-weight: 400; color: #94A3B8; text-decoration: none; box-shadow: none">생산성</a></nav>
+<nav class="nav" aria-label="주 메뉴"><a class="nav-g on" href="Main.html" aria-current="page">통합 현황</a><a class="nav-g" href="S02-TP-Tracking.html" aria-expanded="false"><span>추적 · 통계</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-g" href="S08-Demand-Forecast.html" aria-expanded="false"><span>수요예측</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-g" href="S11-Equipment-Status.html" aria-expanded="false"><span>예지보전</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-g" href="S14-Safety.html" aria-expanded="false"><span>안전</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-g" href="S16-Settlement.html">정산</a><a class="nav-g" href="S17-ULD-Stock.html" aria-expanded="false"><span>ULD</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-g" href="S19-Productivity.html" aria-expanded="false"><span>생산성</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 <div style="margin-top: auto; padding: 0 20px; font-size: 13px; line-height: 1.6; color: #94A3B8">공사 운영자<br>예시 데이터로 구성한 화면</div>
 </aside>
 <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 26px 36px 36px; display: flex; flex-direction: column; gap: 22px">
