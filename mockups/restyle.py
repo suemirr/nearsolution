@@ -87,7 +87,7 @@ def fix(t, name=''):
     t = re.sub(r'<style>.*?</style>', CSS, t, count=1, flags=re.S)
     t = t.replace("font-family: 'Barlow Condensed', 'IBM Plex Sans KR', sans-serif", 'font-family: ' + NUM)
     t = t.replace("font-family: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif", 'font-family: ' + FONT)
-    t = re.sub(r'(<aside [^>]*>)', r'\1<div class="brand"><img src="assets/img/asiana-idt-white.png" alt="아시아나IDT"></div>', t, count=1)
+    t = re.sub(r'(<aside [^>]*>)', r'\1<div class="brand"><img src="assets/img/asiana-idt-white.svg" alt="아시아나IDT"></div>', t, count=1)
     for a, b in SPECIFIC: t = t.replace(a, b)
     for a, b in COLORS.items(): t = re.sub(re.escape(a), b, t, flags=re.I)
     t = re.sub(r'font-size: (\d+)px', lambda m: f'font-size: {SIZE.get(int(m.group(1)), int(m.group(1)))}px', t)
