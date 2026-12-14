@@ -1,0 +1,57 @@
+"""Restyle converted mockup screens: tokens, type scale, fonts. Input dir -> output dir."""
+import re, sys, pathlib
+src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+
+FONT = "'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif"
+NUM = FONT + "; font-variant-numeric: tabular-nums; letter-spacing: -0.02em"
+
+# specific replacements first (order matters)
+SPECIFIC = [
+    ('box-shadow: inset 4px 0 0 #F2B705', 'background: rgba(255,255,255,0.08); box-shadow: inset 3px 0 0 #60A5FA'),
+    ('box-shadow: inset 4px 0 0 #16202B', 'box-shadow: none'),
+    ('border-top: 2px solid #16202B', 'border-top: 1px solid #E2E8F0'),
+    ('border-bottom: 1px solid #16202B', 'border-bottom: 1px solid #CBD5E1'),
+    ('stroke="#D5DAD9"', 'stroke="#EEF1F5"'),
+    ('background: #F4F5F2; color: #16202B; display: flex', 'background: #FFFFFF; color: #16202B; display: flex'),
+]
+COLORS = {
+    '#16202B': '#0F172A', '#55616F': '#64748B', '#D5DAD9': '#E2E8F0', '#0B6FA4': '#2563EB',
+    '#B9C2CC': '#94A3B8', '#4F93B1': '#93B4F5', '#F2B705': '#F59E0B', '#7C8791': '#A3AEBD',
+    '#E4E8E6': '#EEF2F7', '#B3261E': '#DC2626', '#F4F5F2': '#F8FAFC',
+    'hsl(200, 70%, 93%)': '#DBEAFE', 'hsl(200, 70%, 82%)': '#BFDBFE', 'hsl(200, 70%, 71%)': '#93C5FD',
+    'hsl(200, 70%, 40%)': '#3B82F6', 'hsl(200, 70%, 29%)': '#1D4ED8',
+    '#C9DDE6': '#DBEAFE', '#E6EEF1': '#EFF6FF', '#D3E0E5': '#E0EAFE',
+}
+SIZE = {11: 12, 17: 16, 19: 18, 20: 18, 22: 24, 26: 24, 34: 32, 38: 40, 46: 40, 84: 56}
+
+CSS = """<style>
+@font-face{font-family:'Pretendard Variable';src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:45 920;font-display:swap}
+body{margin:0;-webkit-font-smoothing:antialiased}
+a{color:#94A3B8}a:hover{color:#FFFFFF}
+main a{color:#2563EB}
+aside nav a{margin:1px 10px;border-radius:6px;padding-left:12px !important}
+h1{font-weight:700 !important;letter-spacing:-0.025em}
+h2{font-weight:650 !important;letter-spacing:-0.015em}
+button{border-radius:6px !important;cursor:pointer}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody tr:hover td,.t tbody tr:hover th{background:#F8FAFC}
+svg text{font-family:inherit}
+</style>"""
+
+def fix(t):
+    t = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>\s*', '', t)
+    t = re.sub(r'<style>.*?</style>', CSS, t, count=1, flags=re.S)
+    t = t.replace("font-family: 'Barlow Condensed', 'IBM Plex Sans KR', sans-serif", 'font-family: ' + NUM)
+    t = t.replace("font-family: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif", 'font-family: ' + FONT)
+    for a, b in SPECIFIC: t = t.replace(a, b)
+    for a, b in COLORS.items(): t = re.sub(re.escape(a), b, t, flags=re.I)
+    t = re.sub(r'font-size: (\d+)px', lambda m: f'font-size: {SIZE.get(int(m.group(1)), int(m.group(1)))}px', t)
+    t = re.sub(r'border-radius: [23]px', 'border-radius: 6px', t)
+    # cards: white boxes with border get a softer radius
+    t = re.sub(r'(background: #FFFFFF; border: [12](?:\.5)?px solid #[0-9A-F]{6}; border-radius: )6px', r'\g<1>10px', t)
+    return t
+
+for f in src.glob('*.html'):
+    (out / f.name).write_text(fix(f.read_text(encoding='utf-8')), encoding='utf-8')
+print('ok')
