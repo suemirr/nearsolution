@@ -9,3 +9,4 @@
 - 글꼴 Pretendard Variable (`assets/fonts`). 아시아나IDT 전용 서체 Hanjin은 라이선스 문제로 미사용
 
 생성 방법: `_source/*.dc.html` → `convert_dc.py` → `restyle_final.py <in> <out>` → `node finalize.js <out> write`
+- 카드 안 빈 공간은 `finalize.js`가 채움: 그래프 세로 확대(최대 1.65배, 글자·점은 비율 보정), 표 행 높이, 목록 간격

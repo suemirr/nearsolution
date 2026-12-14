@@ -55,7 +55,8 @@ h2{{font-weight:650 !important;letter-spacing:-0.015em}}
 button{{border-radius:5px !important;cursor:pointer;min-height:36px !important}}
 main > div:nth-child(n+2){{display:flex;flex-wrap:wrap;gap:14px !important;padding-top:0 !important;border-top:0 !important}}
 main > .kpi{{background:#FFFFFF;border:1px solid {LINE} !important;border-radius:10px;padding:16px 22px !important;gap:14px 0 !important}}
-main > :last-child{{flex:1 1 auto}}
+main > div.kpi:nth-child(n+2){{padding-top:16px !important}}
+main > div:has(> section), main > section{{flex:1 1 auto}}
 main section{{background:#FFFFFF;border:1px solid {LINE};border-radius:10px;padding:16px 20px 18px;box-sizing:border-box}}
 main section section{{border:0;padding:0;border-radius:0}}
 .t{{border-collapse:separate;border-spacing:0;overflow:clip}}
