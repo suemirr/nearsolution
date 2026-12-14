@@ -29,6 +29,7 @@ CSS = """<style>
 body{margin:0;-webkit-font-smoothing:antialiased}
 a{color:#94A3B8}a:hover{color:#FFFFFF}
 main a{color:#2563EB}
+.brand{padding:2px 20px 18px;margin-bottom:-4px;border-bottom:1px solid rgba(148,163,184,0.18)}.brand img{display:block;width:148px;height:auto}
 .nav{display:flex;flex-direction:column;gap:2px;padding:0 12px}
 .nav-g{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:#CBD5E1;text-decoration:none}
 .nav-g:hover{background:rgba(255,255,255,0.05);color:#FFFFFF}
@@ -86,6 +87,7 @@ def fix(t, name=''):
     t = re.sub(r'<style>.*?</style>', CSS, t, count=1, flags=re.S)
     t = t.replace("font-family: 'Barlow Condensed', 'IBM Plex Sans KR', sans-serif", 'font-family: ' + NUM)
     t = t.replace("font-family: 'IBM Plex Sans KR', 'Malgun Gothic', sans-serif", 'font-family: ' + FONT)
+    t = re.sub(r'(<aside [^>]*>)', r'\1<div class="brand"><img src="assets/img/asiana-idt-white.png" alt="아시아나IDT"></div>', t, count=1)
     for a, b in SPECIFIC: t = t.replace(a, b)
     for a, b in COLORS.items(): t = re.sub(re.escape(a), b, t, flags=re.I)
     t = re.sub(r'font-size: (\d+)px', lambda m: f'font-size: {SIZE.get(int(m.group(1)), int(m.group(1)))}px', t)
